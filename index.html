@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三重県高校入試 英語問題集 Vol.4</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Kaku Gothic Pro', 'Meiryo', sans-serif;
+            background: linear-gradient(135deg, #0d7377 0%, #14a085 100%);
+            padding: 20px;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #0d7377;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #0d7377;
+            padding-bottom: 15px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+            border-left: 5px solid #14a085;
+            padding-left: 20px;
+        }
+        
+        h2 {
+            color: #14a085;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            color: #0d7377;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 8px;
+        }
+        
+        .question {
+            background: #e8f4f3;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border-left: 4px solid #0d7377;
+        }
+        
+        .question-text {
+            font-size: 1.05em;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+        
+        .english-text {
+            font-family: 'Georgia', serif;
+            font-size: 1.1em;
+            line-height: 2;
+            color: #333;
+            margin: 15px 0;
+        }
+        
+        .answer-btn {
+            background: linear-gradient(135deg, #0d7377 0%, #14a085 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(13, 115, 119, 0.5);
+        }
+        
+        .answer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(13, 115, 119, 0.7);
+        }
+        
+        .answer {
+            display: none;
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #ffa500;
+        }
+        
+        .answer strong:first-child {
+            color: #d32f2f;
+            font-size: 1.1em;
+        }
+        
+        .answer.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .choices {
+            margin: 15px 0;
+        }
+        
+        .choice {
+            margin: 8px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .note {
+            background: #e1f5fe;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #03a9f4;
+            font-size: 0.95em;
+        }
+        
+        .vocab-list {
+            background: #e8f4f3;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        
+        .vocab-item {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 6px;
+            border-left: 3px solid #0d7377;
+        }
+        
+        .vocab-en {
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            color: #0d7377;
+            font-size: 1.1em;
+        }
+        
+        .vocab-jp {
+            color: #666;
+            margin-left: 15px;
+        }
+        
+        .passage {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .underline {
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        
+        .bracket {
+            color: #14a085;
+            font-weight: bold;
+        }
+        
+        .chart {
+            background: #f5f5f5;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 2px solid #0d7377;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        
+        th, td {
+            border: 1px solid #0d7377;
+            padding: 10px;
+            text-align: center;
+        }
+        
+        th {
+            background: #0d7377;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        function toggleAnswer(button) {
+            const answer = button.nextElementSibling;
+            if (answer.classList.contains('show')) {
+                answer.classList.remove('show');
+                button.textContent = '解答を表示';
+            } else {
+                answer.classList.add('show');
+                button.textContent = '解答を非表示';
+            }
+        }
+    </script>
+    <div class="container">
+        <h1>三重県高校入試対策 英語問題集 Vol.4</h1>
+        <p class="subtitle">実戦形式編 - 本番を想定した総合問題</p>
+
+        <!-- Section 1: 図表を含む長文 -->
+        <div class="section">
+            <h2>第1部 資料読み取り問題</h2>
+            
+            <h3>問題1 姉妹都市交流プログラムの案内</h3>
+            <div class="passage">
+                <p class="english-text">
+                    Yokkaichi City has a sister city relationship with Long Beach, California. Every summer, we offer a two-week exchange program for high school students. Look at the schedule below.
+                </p>
+                
+                <div class="chart">
+                    <table>
+                        <tr>
+                            <th>Date</th>
+                            <th>Activity</th>
+                            <th>Place</th>
+                        </tr>
+                        <tr>
+                            <td>July 15</td>
+                            <td>Arrival / Welcome Party</td>
+                            <td>Long Beach City Hall</td>
+                        </tr>
+                        <tr>
+                            <td>July 16-19</td>
+                            <td>School Visit</td>
+                            <td>Wilson High School</td>
+                        </tr>
+                        <tr>
+                            <td>July 20</td>
+                            <td>Beach Cleanup</td>
+                            <td>Alamitos Beach</td>
+                        </tr>
+                        <tr>
+                            <td>July 21-22</td>
+                            <td>Weekend with Host Family</td>
+                            <td>Host Family's Home</td>
+                        </tr>
+                        <tr>
+                            <td>July 23-26</td>
+                            <td>Cultural Activities</td>
+                            <td>Various Locations</td>
+                        </tr>
+                        <tr>
+                            <td>July 27</td>
+                            <td>Farewell Party</td>
+                            <td>City Park</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <p class="english-text">
+                    <strong>Program Details:</strong><br>
+                    Students will stay with host families throughout the program. You must be between 15 and 17 years old to apply. The cost is ¥180,000, which includes airfare, meals, and activities. <span class="underline">①However, you need to bring extra money for souvenirs and personal items</span>.
+                </p>
+                <p class="english-text">
+                    Last year, 20 students joined the program. Mika Tanaka, one of the participants, said, "This was <span class="bracket">[ the best / better / good ]</span> experience of my high school life. I made wonderful friends and learned so much about American culture."
+                </p>
+                <p class="english-text">
+                    If you are interested, please submit your application form to the International Exchange Office by May 31st. <span class="underline">②We will interview all applicants in early June</span>.
+                </p>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問1 表を見て、次の質問に英語で答えなさい。<br>
+                How many days will students spend at Wilson High School?</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> (For) four days. / They will spend four days there.<br>
+                    <strong>解説:</strong> July 16-19 = 4日間
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問2 表を見て、次の質問に日本語で答えなさい。<br>
+                ビーチでの清掃活動は何月何日に行われますか。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> 7月20日<br>
+                    <strong>解説:</strong> Beach Cleanup の日付を確認。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問3 下線部①を日本語に訳しなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> しかし、お土産や個人的な物のための追加のお金を持参する必要がある<br>
+                    <strong>解説:</strong> however = しかし。extra = 追加の。personal items = 個人的な物
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問4 [ ]内に入る最も適切な形を選びなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> the best<br>
+                    <strong>解説:</strong> "~ of my high school life" という範囲が示されているので最上級。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問5 このプログラムに参加できるのは何歳から何歳までですか。日本語で答えなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> 15歳から17歳まで<br>
+                    <strong>解説:</strong> "between 15 and 17 years old"
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: 実用的な対話文 -->
+        <div class="section">
+            <h2>第2部 実践対話問題</h2>
+            
+            <h3>問題2 駅での道案内</h3>
+            <div class="passage">
+                <p class="english-text">
+                    <strong>Tourist:</strong> Excuse me. I'm looking for Yokkaichi Port Building. <span class="underline">①( ア Could you tell me / イ You told me / ウ Did you tell me )</span> how to get there?<br>
+                    <strong>Akira:</strong> Sure! It's not far from here. Do you want to walk or take a bus?<br>
+                    <strong>Tourist:</strong> How long does it take on foot?<br>
+                    <strong>Akira:</strong> About 15 minutes. If you take the bus, it's only 5 minutes, but you'll have to wait for the bus.<br>
+                    <strong>Tourist:</strong> I think I'll walk. <span class="bracket">②( )</span>?<br>
+                    <strong>Akira:</strong> Go straight down this street. Turn left at the second traffic light. You'll see a big building on your right. That's the Port Building.<br>
+                    <strong>Tourist:</strong> Let me make sure. Go straight, turn left at the second light, and it's on the right?<br>
+                    <strong>Akira:</strong> Exactly! You can't miss it. <span class="underline">③It's the tallest building in that area</span>.<br>
+                    <strong>Tourist:</strong> Thank you so much! <span class="bracket">[ あなたはとても親切ですね ]</span>.<br>
+                    <strong>Akira:</strong> You're welcome. Enjoy your visit!
+                </p>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問1 ①の空所に入る最も適切なものを選びなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> ア Could you tell me<br>
+                    <strong>解説:</strong> "Could you ~?" は丁寧な依頼表現。道を尋ねる場面で使う。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問2 ②の空所に入る最も適切な質問を英語で書きなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> Which way should I go? / How do I get there? / Can you tell me the way?<br>
+                    <strong>解説:</strong> 答えが具体的な道順なので、道順を尋ねる質問が適切。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問3 下線部③を日本語に訳しなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> それはその地域で最も高い建物です<br>
+                    <strong>解説:</strong> the tallest = 最も高い（最上級）。in that area = その地域で
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問4 [ ]内の日本文を英語にしなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> You are very kind. / You're so kind. / That's very kind of you.<br>
+                    <strong>解説:</strong> 親切にしてもらったときの感謝表現。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問5 会話の内容から、Port Buildingまでの道順を日本語で説明しなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> この道をまっすぐ行き、2つ目の信号で左に曲がる。右側に見える建物がPort Building。<br>
+                    <strong>解説:</strong> "Go straight" → "Turn left at the second traffic light" → "on your right"
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: 語句整序・書き換え -->
+        <div class="section">
+            <h2>第3部 語句整序・文法総合問題</h2>
+            
+            <h3>問題3 文法・語法の完成</h3>
+            
+            <div class="question">
+                <p class="question-text">問1 次の日本文に合うように、( )内の語句を並べ替えなさい。<br>
+                私の姉は3年間ピアノを習っています。<br>
+                ( the piano / has / my sister / for / learned / three years ).</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> My sister has learned the piano for three years.<br>
+                    <strong>解説:</strong> 現在完了の継続用法。for + 期間
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問2 次の日本文に合うように、( )内の語句を並べ替えなさい。<br>
+                これは私が今まで読んだ中で最も面白い本です。<br>
+                This is ( ever / I / the most interesting / have / book / read ).</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> the most interesting book I have ever read<br>
+                    <strong>解説:</strong> 最上級 + 名詞 + (that) 主語 + have ever + 過去分詞
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問3 次の2つの文がほぼ同じ意味になるように、空所に適切な語を入れなさい。<br>
+                I don't have anything to do today.<br>
+                I have ( ) ( ) ( ) today.</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> nothing to do<br>
+                    <strong>解説:</strong> not ~ anything = nothing（部分否定と全否定）
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問4 次の文を ( ) 内の指示に従って書き換えなさい。<br>
+                Ken plays soccer every day. (yesterday を使って過去形に)</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> Ken played soccer yesterday.<br>
+                    <strong>解説:</strong> play の過去形は played。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問5 次の日本文を英語にしなさい。<br>
+                私の父は私にその本を買ってくれました。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> My father bought me the book. / My father bought the book for me.<br>
+                    <strong>解説:</strong> buy + 人 + もの / buy + もの + for + 人（授与動詞）
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: 物語文読解 -->
+        <div class="section">
+            <h2>第4部 物語文読解問題</h2>
+            
+            <h3>問題4 おばあちゃんの思い出</h3>
+            <div class="passage">
+                <p class="english-text">
+                    When I was in elementary school, I spent every summer vacation at my grandmother's house in the countryside. She lived alone in a small house surrounded by rice fields. I always looked forward to visiting her because she told me interesting stories and cooked delicious food.
+                </p>
+                <p class="english-text">
+                    One summer, when I was ten years old, my grandmother taught me how to catch fish in the river near her house. <span class="underline">①I was afraid of the water at first</span>, but she held my hand and said, "Don't worry. I'm here with you." With her help, I caught three small fish that day. I felt so proud!
+                </p>
+                <p class="english-text">
+                    In the evening, we cooked the fish together. While we were eating, my grandmother told me about her childhood. She said, "When I was your age, we didn't have many toys. We <span class="bracket">( ア made / イ bought / ウ borrowed )</span> our own toys from wood and played outside all day."
+                </p>
+                <p class="english-text">
+                    <span class="underline">②"Life was harder then, but we were happy,"</span> she continued. "We helped each other and enjoyed simple things. I want you to remember that happiness doesn't come from having many things. It comes from <span class="underline">③the people around you and the experiences you share with them</span>."
+                </p>
+                <p class="english-text">
+                    I'm in high school now, and my grandmother passed away two years ago. But I still remember her words. Whenever I feel sad or stressed, I think about that summer day by the river. Those simple moments with my grandmother taught me what is truly important in life.
+                </p>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問1 筆者は小学生の頃、なぜおばあちゃんの家を訪れるのを楽しみにしていましたか。日本語で2つ答えなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong><br>
+                    1. 面白い話をしてくれたから<br>
+                    2. おいしい料理を作ってくれたから<br>
+                    <strong>解説:</strong> 第1段落 "she told me interesting stories and cooked delicious food"
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問2 下線部①を日本語に訳しなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> 私は最初、水が怖かった / 私は初めは水を恐れていた<br>
+                    <strong>解説:</strong> be afraid of ~ = ~を怖がる。at first = 最初は
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問3 ( )内に入る最も適切なものを選びなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> ア made<br>
+                    <strong>解説:</strong> "from wood"（木から）という表現から、自分たちで作ったと判断できる。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問4 下線部②でおばあちゃんが言いたかったことを日本語で説明しなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> 昔は生活が大変だったが、それでも幸せだった / 物質的には豊かでなくても幸せだった<br>
+                    <strong>解説:</strong> harder = より困難な。but で逆接を示している。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問5 下線部③が意味する内容を日本語で説明しなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> 周りにいる人々と、その人たちと共有する経験<br>
+                    <strong>解説:</strong> the people around you = 周りの人々。share with ~ = ~と共有する
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問6 筆者がおばあちゃんから学んだ大切なこととは何ですか。日本語で答えなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> 幸せは多くのものを持つことからではなく、周りの人々や共有する経験から得られるということ<br>
+                    <strong>解説:</strong> 第4段落のおばあちゃんの言葉に集約されている。
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: 条件英作文 -->
+        <div class="section">
+            <h2>第5部 条件英作文問題</h2>
+            
+            <h3>問題5 メール文作成</h3>
+            
+            <div class="question">
+                <p class="question-text">問1 あなたはアメリカに住む友人Tomから次のようなメールを受け取りました。3文以上の英文で返信を書きなさい。</p>
+                <div class="note">
+                    <strong>Tomからのメール:</strong><br>
+                    Hi! How are you? I'm planning to visit Japan next month. I want to try Japanese food. What should I eat? Also, can you recommend some interesting places to visit? I'm looking forward to your reply!
+                </div>
+                <div class="note">
+                    <strong>条件:</strong><br>
+                    ・おすすめの日本食を1つ以上紹介する<br>
+                    ・訪れるべき場所を1つ以上紹介する<br>
+                    ・理由も含める
+                </div>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答例を表示</button>
+                <div class="answer">
+                    <strong>解答例:</strong><br>
+                    Hi Tom! I'm glad to hear you're coming to Japan! You should try sushi because it's fresh and delicious. I also recommend visiting Kyoto. You can see many beautiful temples and traditional Japanese gardens there. I'm sure you'll have a great time!
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問2 次の絵を見て、状況を説明する英文を3文以上で書きなさい。</p>
+                <div class="note">
+                    <strong>絵の説明:</strong><br>
+                    公園で少年が犬と遊んでいる。ベンチには老人が座って本を読んでいる。木の下で女の子がアイスクリームを食べている。
+                </div>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答例を表示</button>
+                <div class="answer">
+                    <strong>解答例:</strong><br>
+                    This is a park on a sunny day. A boy is playing with his dog. An old man is sitting on a bench and reading a book. Under the tree, a girl is eating ice cream. Everyone looks happy.
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問3 次のテーマについて、あなたの意見を理由とともに25語以上で書きなさい。<br>
+                <strong>テーマ:</strong> "Is it better to have a few close friends or many friends?"</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答例を表示</button>
+                <div class="answer">
+                    <strong>解答例:</strong><br>
+                    I think it's better to have a few close
